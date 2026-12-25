@@ -1,18 +1,27 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-Code and benchmark for the paper *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(under review). Given a tabular target column, TIA infers its predictive task (binary, multiclass, ordinal, count or
-continuous regression), returns the set of defensible tasks, and decides whether to act or to ask the user from the
-expected downstream regret.
+Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
+multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
+downstream regret to decide when to ask the user.
+
+The [development benchmark](#benchmark) contains 56 targets. The [human replication](#human-replication)
+uses 269 targets. Both evaluations use three levels of evidence, from target values alone to full documentation.
 
 ## Requirements
 
-Python 3.12 or later.
+Python 3.12 or later. The pinned versions were tested with Python 3.14.
 
 ```
 pip install -r requirements.txt
-python scripts/fetch_tocuco.py                # downloads the 20 TOC-UCO tables of the benchmark and checks them
-python scripts/build_annotation_packets.py    # rebuilds the packets the annotators and LLMs saw (annotation/packets/)
+python scripts/score_replication.py           # scores the 269 targets from the supplied CSVs
+```
+
+The replication script prints the results without downloading datasets or training models.
+To rebuild the development benchmark packets, also run
+
+```
+python scripts/fetch_tocuco.py                # downloads the 20 TOC-UCO tables and checks them
+python scripts/build_annotation_packets.py    # rebuilds annotation/packets/
 ```
 
 ## Benchmark
@@ -22,7 +31,7 @@ names) and C2 (plus documentation).
 
 | file | content |
 |---|---|
-| `benchmark/reference_labels.csv` | adjudicated plausible set and most likely task per target and condition (hash in `reference_labels.sha256`, checked by every script) |
+| `benchmark/reference_labels.csv` | adjudicated plausible set and most likely task per target and condition (hash in `reference_labels.sha256`) |
 | `benchmark/reference_instances.csv` | one row per target: source dataset, target column, C2 set |
 | `annotation/packets/` | what the annotators and the LLM baselines saw for each target and condition, rebuilt from the source tables by `scripts/build_annotation_packets.py` (identical to the packets used) |
 | `annotation/annotator_1/`, `annotation/annotator_2/` | the two annotators' independent sheets |
@@ -55,7 +64,7 @@ controlled transformations.
 
 ## Evaluation
 
-Every number in the paper's tables and figures is computed from the files above:
+Run these commands from the repository root to reproduce the development benchmark and the external check.
 
 ```
 python scripts/compile_annotations.py annotation/annotator_1
@@ -71,10 +80,10 @@ python scripts/sensitivity_analyses.py
 python scripts/review_analyses.py
 python scripts/seed_replication.py
 python scripts/score_mltaskbench.py                  # external check on MLTaskBench (predictions from the Kaggle notebook)
-python manuscript/make_tables.py                     # every table and figure data file of the paper
+python manuscript/make_tables.py                     # development tables and figure data
 ```
 
-The outputs equal the files in `results/`; a few probabilities can differ in the last digit (about 1e-16), because the
+The outputs match the files in `results/`. A few probabilities can differ in the last digit (about 1e-16), because the
 order of a sum varies between runs. On Windows consoles, set `PYTHONIOENCODING=utf-8` first.
 TIA-v2, the nested decision fits, the proxy refit, the robustness run, the new fold seeds, the MLTaskBench check,
 `sensitivity_analyses.py`, `review_analyses.py`, `seed_replication.py` and `score_mltaskbench.py` are post hoc, as labelled in
@@ -94,7 +103,7 @@ Top-1 accuracy of the most likely task on the 34 targets with a single reference
 | TIA-v1 | 0.94 | 0.94 | 0.91 |
 | TIA-v2 (post hoc) | 0.91 | 0.94 | 0.91 |
 
-With 34 targets the confidence intervals are wide; the differences between TIA and the 14B LLMs are not significant.
+With 34 targets the confidence intervals are wide. The differences between TIA and the 14B LLMs are not significant.
 
 Targets left with a costly choice (relative regret above 10%) among the 56 when TIA-v2 asks six questions (11%):
 
@@ -109,9 +118,9 @@ Targets left with a costly choice (relative regret above 10%) among the 56 when 
 
 With larger budgets, asking the least confident targets does better.
 
-External check (post hoc): top-1 accuracy on the 210 MLTaskBench targets whose tables share no records with a training or
-benchmark table (labels binary, multiclass or regression; an ordinal answer counts for multiclass or regression). The
-notebook `colab/task_inference_mltaskbench/mltaskbench_kaggle.ipynb` reads the tables from Zenodo; the target list and the
+The external check (post hoc) measures top-1 accuracy on the 210 MLTaskBench targets whose tables share no records with a
+training or benchmark table. The labels are binary, multiclass or regression. An ordinal answer counts for multiclass or regression.
+The notebook `colab/task_inference_mltaskbench/mltaskbench_kaggle.ipynb` reads the tables from Zenodo. The target list and the
 overlap decisions are in `data/external/mltaskbench/`.
 
 | system | C0: values | C1: + names | C2: + documentation |
@@ -122,11 +131,63 @@ overlap decisions are in `data/external/mltaskbench/`.
 
 Every paired difference between TIA-v2 and the AutoGluon rule has a 95% interval that includes zero.
 
+## Human replication
+
+The exploratory replication uses the same 210 MLTaskBench targets with new human judgements and 59 difficult
+OpenML targets. Of the 59, 53 were newly selected when reconstructing the sample. The 40 targets from an earlier
+audit received fresh ratings and count once. The selected cases limit generalisation to other datasets.
+
+| file | content |
+|---|---|
+| [targets.csv](benchmark/replication/targets.csv) | source IDs, target columns, sampling groups, families and eligibility |
+| [reference_labels.csv](benchmark/replication/reference_labels.csv) | pooled task sets and preferences for 269 targets under C0, C1 and C2 |
+| [replication.csv](annotation/agreement/replication.csv) | counts of paired sets and preferences before adjudication, grouped by condition |
+| [predictions.csv](results/systems/replication/predictions.csv) | TIA-v1, TIA-v2 and AutoGluon rule choices, with the five TIA-v2 probabilities |
+| [runs.csv](results/downstream/replication/runs.csv) | fold metrics for gradient boosting and AutoGluon, including failed attempts |
+| [score_replication.py](scripts/score_replication.py) | agreement, ambiguity, paired accuracy tests, clarification policies and sensitivity checks |
+
+`instance_id` links the target-level files. For group P, `source_id` links to the
+[MLTaskBench target list](data/external/mltaskbench/targets.csv). For H1–H3, `did` is the OpenML dataset ID.
+H1 covers integer targets with 3–30 levels, H2 covers integer targets with more than 30 levels and H3 covers
+nominal integer codes with 3–30 levels.
+
+Two readers assessed every target. A third assessed all three conditions for each of the 128 targets with a
+disagreement. A task needed two votes to enter the reference set. A preferred task also needed two votes.
+`NONE` records the absence of a majority preference. The agreement file counts pairs of responses for sets
+and preferences separately. It has no target identifiers.
+
+| evidence | identical sets (269) | multiple tasks after adjudication (269) | TIA-v1 correct (228) | TIA-v2 correct (228) | AutoGluon rule correct (228) |
+|---|---:|---:|---:|---:|---:|
+| C0 | 165 | 141 | 175 | 180 | 184 |
+| C1 | 233 | 78 | 177 | 183 | 184 |
+| C2 | 238 | 41 | 179 | 186 | 184 |
+
+Accuracy uses the 228 targets with a single plausible task at C2 in every comparison. The paired tests give
+no evidence of an accuracy difference between TIA-v2 and the AutoGluon rule.
+
+### Costly choices after clarification
+
+Each policy asks about 10% of the targets per condition, rounded to the nearest integer with ties up.
+Counts sum over C0–C2. A costly choice has relative regret above 0.10. Each answer is assumed to resolve the choice.
+TIA-v2 supplies confidence. Gradient boosting on folds 0–2 supplies the loss estimates for expected regret.
+Folds 3 and 4 measure downstream loss. The script uses the loss definitions in [policy_regret.py](scripts/policy_regret.py).
+
+| predictor | targets | questions per condition | never ask | confidence | expected regret | fewer costly choices (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| gradient boosting | 136 | 14 | 58 | 50 | 32 | 18 (6.18 to 31.63) |
+| gradient boosting, matched | 127 | 13 | 58 | 48 | 33 | 15 (3.40 to 27.98) |
+| AutoGluon, matched | 127 | 13 | 58 | 51 | 45 | 6 (−2.35 to 13.89) |
+
+Of 137 eligible targets, one had no evaluable reference task. Two had partial coverage.
+AutoGluon Tabular 1.6.3 used the medium-quality preset, two CPUs and a 60-second budget per fit.
+The first run recorded 26 failures in 970 attempts. Both matched rows exclude all nine affected targets.
+Intervals use 10,000 paired resamples of source families with rankings fixed. The AutoGluon interval includes zero.
+
+In a separate user study, 11 participants identified the intended task in 44% of 264 answers.
+The study measured responses to questions. The participants did not run either policy.
+Individual survey responses and reader submissions are excluded.
+
 ## License
 
-MIT (`LICENSE`) for the code, annotations, labels and results. The source datasets keep their original licences;
-the MLTaskBench metadata in `data/external/mltaskbench/` are CC BY 4.0 (Tsialis et al., doi:10.5281/zenodo.21649607).
-
-## Citation
-
-To be added on publication.
+MIT (`LICENSE`) for the code, annotations, labels and results. The source datasets keep their original licences.
+The MLTaskBench metadata in `data/external/mltaskbench/` are CC BY 4.0 (Tsialis et al., [doi:10.5281/zenodo.21649607](https://doi.org/10.5281/zenodo.21649607)).

@@ -1,0 +1,270 @@
+instance_id,source_id,did,dataset,target,cell,prior_audit,family,eligibility
+T001,M110,699,disclosure_z,Income,P,0,disclosure_z,one task
+T002,M179,1482,leaf,Class,P,0,leaf,eligible
+T003,M222,171,primary-tumor,class,P,0,primary_tumor,nonnumeric
+T004,M310,1511,wholesale-customers,Channel,P,0,wholesale_customers,binary or constant
+T005,M056,515,baseball-team,1987_average_salary,P,0,baseball_team,eligible
+T006,M058,1463,blogger,Class,P,0,blogger,binary or constant
+T007,R694,694,diggle_table_a2,col_1,H3,0,openml_694,eligible
+T008,M060,560,bodyfat,class,P,1,bodyfat,one task
+T009,M129,199,fruitfly,class,P,0,fruitfly,eligible
+T010,M036,520,analcatdata_wildcat,Wildcat_strikes,P,0,analcatdata_wildcat,eligible
+T011,M005,296,Ailerons,goal,P,0,ailerons,one task
+T012,M229,225,puma8NH,thetadd3,P,0,puma8nh,one task
+T013,R42110,42110,S1,label,H1,0,s_clusters,eligible
+T014,R46607,46607,hepatitis_c_virus_hcv_for_egyptian_patients,Baselinehistological_staging,H1,0,openml_46607,eligible
+T015,M263,549,strikes,strike_volume,P,0,strikes,eligible
+T016,R1528,1528,volcanoes-a2,Class,H3,0,venus,eligible
+T017,M064,1093,Brainsize,MRI_Count,P,0,brainsize,eligible
+T018,M288,1057,usp05-ft,AppType,P,0,usp05_ft,nonnumeric
+T019,M209,213,pharynx,class,P,0,pharynx,eligible
+T020,M307,42369,weather_izmir,Mean_temperature,P,0,weather_izmir,one task
+T021,M272,1506,thoracic-surgery,Class,P,0,thoracic_surgery,binary or constant
+T022,M234,1495,qualitative-bankruptcy,Class,P,0,qualitative_bankruptcy,binary or constant
+T023,M191,1090,MercuryinBass,3_yr_Standard_Mercury,P,0,mercuryinbass,one task
+T024,M200,26,nursery,class,P,0,nursery,nonnumeric
+T025,M251,205,sleep,danger_index,P,0,sleep,eligible
+T026,M084,210,cloud,TE,P,1,cloud,one task
+T027,R1533,1533,volcanoes-b3,Class,H3,0,venus,eligible
+T028,R42113,42113,S4,label,H1,0,s_clusters,eligible
+T029,M044,9,autos,symboling,P,0,autos,eligible
+T030,M010,476,analcatdata_bankruptcy,Bankrupt,P,0,analcatdata_bankruptcy,binary or constant
+T031,R540,540,mu284,CL,H2,0,openml_540,eligible
+T032,M099,42477,default-of-credit-card-clients,y,P,0,default_of_credit_card_clients,binary or constant
+T033,M281,40505,treepipit,counts,P,0,treepipit,eligible
+T034,M055,185,baseball,Hall_of_Fame,P,1,baseball,eligible
+T035,M069,1465,breast-tissue,Class,P,0,breast_tissue,eligible
+T036,M318,42876,WorkersCompensation,UltimateIncurredClaimCost,P,0,workerscompensation,one task
+T037,M226,480,prnn_viruses,virus_type,P,0,prnn_viruses,nonnumeric
+T038,M206,516,pbcseq,status,P,1,pbcseq,eligible
+T039,M258,336,SPECT,OVERALL_DIAGNOSIS,P,0,spect,binary or constant
+T040,M291,497,veteran,Survival,P,0,veteran,eligible
+T041,H069,46928,Food_Delivery_Time,Time_taken(min),H2,1,openml_46928,eligible
+T042,M208,42585,penguins,species,P,0,penguins,nonnumeric
+T043,M306,42368,weather_ankara,Mean_temperature,P,0,weather_ankara,one task
+T044,M205,339,pasture,pasture-prod-class,P,0,pasture,nonnumeric
+T045,M107,709,disclosure_x_bias,Income,P,0,disclosure_x_bias,one task
+T046,M016,461,analcatdata_creditscore,Application.accepted,P,0,analcatdata_creditscore,binary or constant
+T047,M034,485,analcatdata_vehicle,Count,P,0,analcatdata_vehicle,eligible
+T048,M020,454,analcatdata_halloffame,Hall_of_Fame,P,1,analcatdata_halloffame,eligible
+T049,R381,381,ipums_la_98-small,movedin,H3,0,ipums,eligible
+T050,R557,557,analcatdata_apnea1,Count,H2,0,apnea,eligible
+T051,R1539,1539,volcanoes-d2,Class,H3,0,venus,eligible
+T052,M237,686,rmftsa_ctoarrivals,arrivals,P,1,rmftsa_ctoarrivals,eligible
+T053,M067,186,braziltourism,Trips,P,1,braziltourism,eligible
+T054,M198,492,newton_hema,cells_percentage,P,0,newton_hema,eligible
+T055,M085,25,colic,surgical_lesion,P,0,colic,binary or constant
+T056,M068,42900,breast-cancer-coimbra,Classification,P,0,breast_cancer_coimbra,binary or constant
+T057,M123,43308,Fish-market,Weight,P,0,fish_market,one task
+T058,M029,491,analcatdata_negotiation,Future_business,P,0,analcatdata_negotiation,eligible
+T059,R1537,1537,volcanoes-c1,Class,H3,0,venus,eligible
+T060,M223,457,prnn_cushings,target,P,0,prnn_cushings,nonnumeric
+T061,R46691,46691,md_gender_bias,turker_gender,H1,0,md_gender,eligible
+T062,M190,42130,medical_charges,average_total_payments,P,0,medical_charges,one task
+T063,M046,463,backache,col_33,P,0,backache,binary or constant
+T064,M213,509,places,Economics,P,1,places,eligible
+T065,M131,45577,Give-Me-Some-Credit,SeriousDlqin2yrs,P,0,give_me_some_credit,binary or constant
+T066,M227,1098,pubexpendat,EX,P,0,pubexpendat,eligible
+T067,H022,1527,volcanoes-a1,Class,H3,1,venus,eligible
+T068,R555,555,analcatdata_apnea3,Count,H2,0,apnea,eligible
+T069,R46592,46592,Cervical_Cancer_Risk_Factors,Class,H1,0,openml_46592,eligible
+T070,M017,539,analcatdata_galapagos,Observed.species,P,0,analcatdata_galapagos,eligible
+T071,M076,45547,Cardiovascular-Disease-dataset,cardio,P,0,cardiovascular_disease_dataset,binary or constant
+T072,M279,544,transplant,obs,P,1,transplant,eligible
+T073,R42111,42111,S2,label,H1,0,s_clusters,eligible
+T074,M199,508,nflpass,NFL_Rating,P,1,nflpass,one task
+T075,M132,41,glass,Type,P,1,glass,nonnumeric
+T076,M048,512,balloon,residual,P,0,balloon,one task
+T077,M045,4552,BachChoralHarmony,V17,P,0,bachchoralharmony,nonnumeric
+T078,M090,41700,CPMP-2015-regression,runtime,P,0,cpmp_2015_regression,one task
+T079,M159,483,iq_brain_size,FIQ,P,0,iq_brain_size,eligible
+T080,M011,453,analcatdata_bondrate,Rating,P,0,analcatdata_bondrate,nonnumeric
+T081,M003,1094,Acorns,Acorn_size,P,0,acorns,one task
+T082,M250,172,shuttle-landing-control,Class,P,0,shuttle_landing_control,binary or constant
+T083,M158,59,ionosphere,class,P,0,ionosphere,nonnumeric
+T084,M236,1496,ringnorm,Class,P,0,ringnorm,binary or constant
+T085,R42112,42112,S3,label,H1,0,s_clusters,eligible
+T086,M317,191,wisconsin,time,P,0,wisconsin,eligible
+T087,M153,43893,ibm-employee-attrition,Attrition,P,1,ibm_employee_attrition,nonnumeric
+T088,M296,690,visualizing_galaxy,velocity,P,0,visualizing_galaxy,eligible
+T089,M026,551,analcatdata_michiganacc,Accidents,P,1,analcatdata_michiganacc,eligible
+T090,R1530,1530,volcanoes-a4,Class,H3,0,venus,eligible
+T091,M125,285,flags,religion,P,0,flags,eligible
+T092,M103,208,detroit,ASR,P,0,detroit,one task
+T093,M313,187,wine,class,P,0,wine,eligible
+T094,M280,42367,treasury,1MonthCDRate,P,0,treasury,one task
+T095,H063,46692,funpedia,gender,H1,1,md_gender,eligible
+T096,M012,443,analcatdata_broadway,Show_run,P,0,analcatdata_broadway,nonnumeric
+T097,R378,378,ipums_la_99-small,movedin,H3,0,ipums,eligible
+T098,M135,43,haberman,Survival_status,P,0,haberman,binary or constant
+T099,M023,467,analcatdata_japansolvent,Solvent,P,0,analcatdata_japansolvent,binary or constant
+T100,M018,506,analcatdata_gsssexsurvey,AIDS_know,P,0,analcatdata_gsssexsurvey,eligible
+T101,M218,529,pollen,DENSITY,P,0,pollen,one task
+T102,M238,666,rmftsa_ladata,Respiratory_Mortality,P,0,rmftsa_ladata,one task
+T103,R556,556,analcatdata_apnea2,Count,H2,0,apnea,eligible
+T104,M101,198,delta_elevators,Se,P,0,delta_elevators,one task
+T105,M282,1507,twonorm,Class,P,1,twonorm,binary or constant
+T106,M220,1100,PopularKids,Goals,P,0,popularkids,nonnumeric
+T107,M248,747,servo,binaryClass,P,1,servo,nonnumeric
+T108,R46747,46747,IoT_Agriculture_2024,water_level,H2,0,openml_46747,eligible
+T109,M188,1120,MagicTelescope,class:,P,0,magictelescope,nonnumeric
+T110,M075,1466,cardiotocography,Class,P,0,cardiotocography,eligible
+T111,H033,43359,Nintendo3DS-Games,metacritic,H2,1,openml_43359,eligible
+T112,R299,299,libras_move,class,H1,0,openml_299,eligible
+T113,M221,34,postoperative-patient-data,decision,P,0,postoperative_patient_data,nonnumeric
+T114,R1499,1499,seeds,Class,H3,0,openml_1499,eligible
+T115,R46507,46507,Interest_Rate,Interest_Rate,H3,0,openml_46507,eligible
+T116,M271,43389,The-Estonia-Disaster-Passenger-List,Survived,P,0,the_estonia_disaster_passenger_list,binary or constant
+T117,R60,60,waveform-5000,class,H3,0,openml_60,eligible
+T118,M172,1414,Kaggle_bike_sharing_demand_challange,count,P,0,kaggle_bike_sharing_demand_challange,eligible
+T119,M189,43439,Medical-Appointment-No-Shows,No-show,P,0,medical_appointment_no_shows,nonnumeric
+T120,H014,665,sleuth_case2002,CD,H1,1,openml_665,eligible
+T121,M035,500,analcatdata_vineyard,Lugs,P,0,analcatdata_vineyard,one task
+T122,M141,1513,heart-switzerland,Class,P,1,heart_switzerland,eligible
+T123,M070,224,breastTumor,class,P,0,breasttumor,eligible
+T124,M239,679,rmftsa_sleepdata,sleep_state,P,0,rmftsa_sleepdata,eligible
+T125,M112,42177,echocardiogram-uci,alive-at-1,P,1,echocardiogram_uci,eligible
+T126,R46763,46763,football-player-position,class,H1,0,openml_46763,eligible
+T127,M115,1099,EgyptianSkulls,Year,P,0,egyptianskulls,eligible
+T128,M032,526,analcatdata_seropositive,Positive,P,0,analcatdata_seropositive,eligible
+T129,M030,460,analcatdata_reviewer,Roger_Ebert,P,0,analcatdata_reviewer,nonnumeric
+T130,M033,504,analcatdata_supreme,Log_exposure,P,1,analcatdata_supreme,one task
+T131,R46651,46651,product_sentiment_machine_hack,Sentiment,H1,0,openml_46651,eligible
+T132,M285,373,UNIX_user_data,user,P,0,unix_user_data,nonnumeric
+T133,R1538,1538,volcanoes-d1,Class,H3,0,venus,eligible
+T134,M025,474,analcatdata_marketing,X1a,P,0,analcatdata_marketing,eligible
+T135,M152,681,hutsof99_logis,Quality,P,0,hutsof99_logis,one task
+T136,M295,711,visualizing_ethanol,E,P,1,visualizing_ethanol,one task
+T137,M259,337,SPECTF,OVERALL_DIAGNOSIS,P,0,spectf,binary or constant
+T138,R375,375,JapaneseVowels,speaker,H3,0,openml_375,eligible
+T139,M042,196,autoMpg,class,P,0,autompg,one task
+T140,R46700,46700,go_emotions,labels,H1,0,openml_46700,eligible
+T141,R46694,46694,wizard,gender,H1,0,md_gender,eligible
+T142,M038,1459,artificial-characters,Class,P,0,artificial_characters,eligible
+T143,M102,35,dermatology,class,P,0,dermatology,eligible
+T144,M109,676,disclosure_x_tampered,Income,P,0,disclosure_x_tampered,one task
+T145,M286,1089,USCrime,X,P,0,uscrime,eligible
+T146,M136,329,hayes-roth,class,P,0,hayes_roth,eligible
+T147,R663,663,rabe_266,col_3,H2,0,openml_663,eligible
+T148,M089,41701,CPMP-2015-classification,algorithm,P,0,cpmp_2015_classification,nonnumeric
+T149,M100,803,delta_ailerons,binaryClass,P,0,delta_ailerons,nonnumeric
+T150,M196,24,mushroom,class,P,0,mushroom,nonnumeric
+T151,M183,43595,Loan-Predication,Loan_Status,P,1,loan_predication,nonnumeric
+T152,M022,449,analcatdata_homerun,Bonds.HR,P,0,analcatdata_homerun,eligible
+T153,M180,40496,LED-display-domain-7digit,Class,P,0,led_display_domain_7digit,eligible
+T154,M214,1490,planning-relax,Class,P,0,planning_relax,binary or constant
+T155,M230,217,pyrim,activity,P,1,pyrim,one task
+T156,M186,1245,lungcancer_shedden,OS_years,P,0,lungcancer_shedden,one task
+T157,M302,1509,walking-activity,Class,P,0,walking_activity,eligible
+T158,M087,987,collins,binaryClass,P,0,collins,nonnumeric
+T159,R46285,46285,beijing_pm,pm2.5,H2,0,openml_46285,eligible
+T160,H021,1519,robot-failures-lp4,Class,H3,1,robot,eligible
+T161,M216,43549,Pokemon-(Generation-1---Generation-8),Legendary,P,0,pokemon_generation_1_generation_8,binary or constant
+T162,M092,41928,CPMP-2015-runtime-regression,runtime,P,0,cpmp_2015_runtime_regression,one task
+T163,M269,40985,tamilnadu-electricity,Class,P,0,tamilnadu_electricity,eligible
+T164,M072,42133,cacao_flavor,bean_type,P,0,cacao_flavor,nonnumeric
+T165,M004,734,ailerons,binaryClass,P,0,ailerons,nonnumeric
+T166,M266,23515,sulfur,y1,P,0,sulfur,one task
+T167,M028,523,analcatdata_neavote,Favorable,P,0,analcatdata_neavote,eligible
+T168,R538,538,colleges_usnews,Graduation_rate,H2,0,openml_538,eligible
+T169,M128,564,fried,Y,P,0,fried,one task
+T170,M140,1512,heart-long-beach,Class,P,0,heart_long_beach,eligible
+T171,M049,1460,banana,Class,P,0,banana,binary or constant
+T172,M007,43431,Amazon-Echo-Dot-2-Reviews-Dataset,Rating,P,0,amazon_echo_dot_2_reviews_dataset,eligible
+T173,M315,41275,wine-reviews,points,P,0,wine_reviews,eligible
+T174,M294,678,visualizing_environmental,wind,P,0,visualizing_environmental,one task
+T175,M233,428,qsprcmpx,oz40,P,0,qsprcmpx,one task
+T176,M184,211,longley,employed,P,0,longley,eligible
+T177,M041,195,auto_price,price,P,0,auto_price,eligible
+T178,M013,452,analcatdata_broadwaymult,Count,P,0,analcatdata_broadwaymult,eligible
+T179,M098,23516,debutanizer,y,P,0,debutanizer,one task
+T180,R1532,1532,volcanoes-b2,Class,H3,0,venus,eligible
+T181,M086,488,colleges_aaup,target,P,0,colleges_aaup,nonnumeric
+T182,M299,675,visualizing_slope,resolution,P,1,visualizing_slope,one task
+T183,M093,534,cps_85_wages,WAGE,P,0,cps_85_wages,one task
+T184,M001,215,2dplanes,y,P,0,2dplanes,one task
+T185,M037,2,anneal,class,P,0,anneal,nonnumeric
+T186,M039,42931,audit-data,Risk,P,1,audit_data,binary or constant
+T187,M057,42712,Bike_Sharing_Demand,count,P,0,bike_sharing_demand,eligible
+T188,M246,1500,seismic-bumps,Class,P,0,seismic_bumps,eligible
+T189,M091,41919,CPMP-2015-runtime-classification,algorithm,P,0,cpmp_2015_runtime_classification,nonnumeric
+T190,M124,232,fishcatch,class,P,0,fishcatch,one task
+T191,M160,44151,Iris,class,P,0,iris,nonnumeric
+T192,R1536,1536,volcanoes-b6,Class,H3,0,venus,eligible
+T193,M113,222,echoMonths,class,P,0,echomonths,one task
+T194,M240,40922,Run_or_walk_information,activity,P,0,run_or_walk_information,binary or constant
+T195,M287,1508,user-knowledge,Class,P,0,user_knowledge,eligible
+T196,R1097,1097,ICU,LOC,H1,0,openml_1097,eligible
+T197,M215,511,plasma_retinol,RETPLASMA,P,0,plasma_retinol,eligible
+T198,M235,42665,ricci_vs_destefano,Promotion,P,0,ricci_vs_destefano,nonnumeric
+T199,M105,41514,Diabetes(scikit-learn),class,P,0,diabetes_scikit_learn,eligible
+T200,R47269,47269,landing-page-hero-copy-239,score,H2,0,openml_47269,eligible
+T201,M114,39,ecoli,class,P,0,ecoli,nonnumeric
+T202,M312,503,wind,MAL,P,1,wind,one task
+T203,M078,42750,Census-Income-KDD,income_50k,P,1,census_income_kdd,nonnumeric
+T204,R382,382,ipums_la_97-small,movedin,H3,0,ipums,eligible
+T205,M174,553,kidney,frailty,P,0,kidney,one task
+T206,M252,1091,SMSA,NOx,P,0,smsa,eligible
+T207,R5,5,arrhythmia,class,H3,0,openml_5,eligible
+T208,R45744,45744,CookbookReviews,ratings,H1,0,openml_45744,eligible
+T209,R1529,1529,volcanoes-a3,Class,H3,0,venus,eligible
+T210,R1520,1520,robot-failures-lp5,Class,H3,0,robot,eligible
+T211,M122,1473,fertility,Class,P,0,fertility,binary or constant
+T212,M119,1044,eye_movements,label,P,0,eye_movements,eligible
+T213,M061,193,bolts,T20BOLT,P,0,bolts,one task
+T214,M024,450,analcatdata_lawsuit,Laid.off,P,0,analcatdata_lawsuit,binary or constant
+T215,M149,528,humandevel,hdi,P,0,humandevel,one task
+T216,M224,952,prnn_fglass,type,P,0,prnn_fglass,nonnumeric
+T217,R46946,46946,NHANES_age,age,H2,0,openml_46946,eligible
+T218,R712,712,chscase_geyser1,col_3,H2,0,openml_712,eligible
+T219,M154,43895,ibm-employee-performance,PerformanceRating,P,0,ibm_employee_performance,binary or constant
+T220,M192,566,meta,class,P,0,meta,one task
+T221,M121,40672,fars,class,P,0,fars,eligible
+T222,M203,30,page-blocks,class,P,0,page_blocks,eligible
+T223,M202,45060,online_shoppers,class,P,0,online_shoppers,binary or constant
+T224,R43471,43471,Candy-crush,level,H1,0,openml_43471,eligible
+T225,M120,1096,FacultySalaries,asst.prof.salary,P,0,facultysalaries,one task
+T226,M081,703,chscase_foot,col_6,P,0,chscase_foot,eligible
+T227,M143,45023,heloc,RiskPerformance,P,0,heloc,binary or constant
+T228,R46748,46748,coffee_distribution_across_94_counties,Total_Supply,H2,0,openml_46748,eligible
+T229,M300,688,visualizing_soil,track,P,1,visualizing_soil,eligible
+T230,R1535,1535,volcanoes-b5,Class,H3,0,venus,eligible
+T231,M219,542,pollution,MORT,P,0,pollution,one task
+T232,M027,521,analcatdata_ncaa,Team_1_wins,P,0,analcatdata_ncaa,eligible
+T233,M204,1488,parkinsons,Class,P,0,parkinsons,binary or constant
+T234,M290,1523,vertebra-column,Class,P,0,vertebra_column,eligible
+T235,M019,518,analcatdata_gviolence,Violence_time,P,1,analcatdata_gviolence,eligible
+T236,M151,696,hutsof99_child_witness,acc,P,0,hutsof99_child_witness,one task
+T237,M232,427,qsfrdhla,oz34,P,0,qsfrdhla,binary or constant
+T238,R46659,46659,women_clothing_review,Rating,H1,0,openml_46659,eligible
+T239,M293,519,vinnie,field_goals,P,0,vinnie,eligible
+T240,M014,462,analcatdata_challenger,Damaged,P,1,analcatdata_challenger,eligible
+T241,R46585,46585,QSAR_Bioconcentration_classification,Class,H1,0,openml_46585,eligible
+T242,M260,1001,sponge,binaryClass,P,0,sponge,nonnumeric
+T243,M231,431,qsbralks,oz22,P,0,qsbralks,one task
+T244,M133,43785,Goodreads-Computer-Books,Avg_Rating,P,0,goodreads_computer_books,one task
+T245,M225,464,prnn_synth,yc,P,0,prnn_synth,binary or constant
+T246,R46511,46511,Loan_Type,Loan_Type,H3,0,openml_46511,eligible
+T247,R1534,1534,volcanoes-b4,Class,H3,0,venus,eligible
+T248,M241,1498,sa-heart,Class,P,0,sa_heart,binary or constant
+T249,M021,494,analcatdata_hiroshima,Aberrant_cells,P,0,analcatdata_hiroshima,eligible
+T250,M108,704,disclosure_x_noise,Income,P,0,disclosure_x_noise,one task
+T251,M071,327,bridges,TYPE,P,1,bridges,nonnumeric
+T252,M043,207,autoPrice,class,P,0,autoprice,eligible
+T253,M297,708,visualizing_hamster,testes,P,0,visualizing_hamster,one task
+T254,M304,42464,Waterstress,class,P,0,waterstress,binary or constant
+T255,M267,43477,Swiss-banknote-conterfeit-detection,conterfeit,P,1,swiss_banknote_conterfeit_detection,binary or constant
+T256,M308,343,white-clover,WhiteClover-94,P,1,white_clover,nonnumeric
+T257,R1531,1531,volcanoes-b1,Class,H3,0,venus,eligible
+T258,R46685,46685,hate-speech-and-offensive-language,class,H1,0,openml_46685,eligible
+T259,M319,42370,yacht_hydrodynamics,Residuary.resistance,P,0,yacht_hydrodynamics,one task
+T260,M177,1481,kr-vs-k,Class,P,0,kr_vs_k,eligible
+T261,M182,8,liver-disorders,drinks,P,0,liver_disorders,one task
+T262,M178,42364,laser,Output,P,1,laser,eligible
+T263,M298,685,visualizing_livestock,livestocktype,P,0,visualizing_livestock,nonnumeric
+T264,M015,535,analcatdata_chlamydia,Count,P,1,analcatdata_chlamydia,eligible
+T265,M144,4532,higgs,class,P,0,higgs,binary or constant
+T266,M080,674,chscase_demand,col_12,P,1,chscase_demand,eligible
+T267,M217,43379,Pokmon-Legendary-Data,is_legendary,P,0,pokmon_legendary_data,binary or constant
+T268,M031,498,analcatdata_runshoes,Shoes,P,0,analcatdata_runshoes,eligible
+T269,M097,1075,datatrieve,Faulty6_1,P,0,datatrieve,binary or constant
