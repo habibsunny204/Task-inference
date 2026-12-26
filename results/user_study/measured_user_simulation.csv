@@ -1,0 +1,7 @@
+engine,policy,questions,oracle,simulated
+hgb,never,0,8,8.0
+hgb,confidence,6,6,10.142676767676766
+hgb,expected_regret,6,4,7.338383838383837
+ag,never,0,13,13.0
+ag,confidence,6,11,13.128787878787879
+ag,expected_regret,6,9,11.545454545454543

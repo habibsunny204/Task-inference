@@ -6,3 +6,6 @@ annotation/packets/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+# Local source tables, generated folds, checkpoints and restricted study inputs
+/.replication/
+/private/

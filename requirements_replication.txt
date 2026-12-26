@@ -1,0 +1,3 @@
+# Source preparation, scoring and gradient boosting (Python 3.14.0)
+-r requirements.txt
+# TIA and AutoGluon have separate requirements files.

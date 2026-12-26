@@ -5,6 +5,7 @@
 The documentation-stage set supplies the reference in all three conditions.
 Decision scores use gradient boosting on folds 0-2. Both predictors are evaluated on folds 3-4.
 """
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -149,21 +150,35 @@ def asking(frame, families, sample, engine):
                 expected_regret=totals[2], difference=delta.sum(), low95=lo, high95=hi)
 
 
-def main():
+def score(predictions=None, hgb=None, ag=None):
+    if not __debug__:
+        raise RuntimeError("Checks require Python without -O")
     targets = pd.read_csv(BENCH / "targets.csv").set_index("instance_id").sort_index()
     keys = ["instance_id", "condition"]
     ref = pd.read_csv(BENCH / "reference_labels.csv").set_index(keys).sort_index()
-    pred = pd.read_csv(RESULTS / "systems/replication/predictions.csv").set_index(keys).sort_index()
+    pred = pd.read_csv(predictions or RESULTS / "systems/replication/predictions.csv").set_index(keys).sort_index()
     pairs = pd.read_csv(ROOT / "annotation/agreement/replication.csv")
     fits = pd.read_csv(RESULTS / "downstream/replication/runs.csv")
+    for engine, path in (("hgb", hgb), ("ag", ag)):
+        if path:
+            new = pd.read_csv(path)
+            assert new.engine.eq(engine).all() and new.status.notna().all()
+            fits = pd.concat([fits[fits.engine != engine], new], ignore_index=True)
+            print(f"Using regenerated {engine} results from {path}")
     grid = pd.MultiIndex.from_product([targets.index, CONDS], names=keys)
     assert targets.index.is_unique and len(targets) == 269
     assert ref.index.equals(grid) and pred.index.equals(grid)
     c2 = ref.xs("C2", level="condition").plausible_task_set
     print("Reader agreement and targets with multiple tasks")
-    print(agreement(pairs, ref, targets).round(3).to_string(index=False))
+    agree = agreement(pairs, ref, targets)
+    print(agree.round(3).to_string(index=False))
     print("\nCorrect choices against singleton C2 references")
-    print(accuracy(pred, c2).round(3).to_string(index=False))
+    correct = accuracy(pred, c2)
+    print(correct.round(3).to_string(index=False))
+    unique = c2.drop(DUPLICATES)
+    print("One per vector, retaining T114:", len(unique), "targets,",
+          unique.str.contains("|", regex=False).sum(), "ambiguous")
+    print(accuracy(pred, unique).round(3).to_string(index=False))
 
     print("\nCostly choices across C0-C2")
     families = targets.family.copy()
@@ -171,6 +186,8 @@ def main():
         families.loc[list(group)] = group[0]
     frame = decisions(fits, targets, c2, pred)
     matched = frame.dropna(subset=["ag"])
+    if matched.empty:
+        raise ValueError("No complete AutoGluon targets. Review the fit logs.")
     rows = []
     for sample, data, engines in [("scorable", frame, ["hgb"]), ("matched", matched, ["hgb", "ag"])]:
         full = data.full_hgb if sample == "scorable" else data.full_hgb & data.full_ag
@@ -181,8 +198,13 @@ def main():
             label = sample if subset == "all" else sample + "/" + subset
             for engine in engines:
                 rows.append(asking(sub, families, label, engine))
-    print(pd.DataFrame(rows).round(2).to_string(index=False))
+    summary = pd.DataFrame(rows)
+    print(summary.round(2).to_string(index=False))
+    return agree, correct, summary
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("predictions", "hgb", "ag"):
+        parser.add_argument("--" + name, type=Path, help="Override the released " + name + " CSV")
+    score(**vars(parser.parse_args()))

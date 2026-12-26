@@ -7,6 +7,10 @@ downstream regret to decide when to ask the user.
 The [development benchmark](#benchmark) contains 56 targets. The [human replication](#human-replication)
 uses 269 targets. Both evaluations use three levels of evidence, from target values alone to full documentation.
 
+Start with the [table-to-script guide](docs/tables.md). The [replication instructions](docs/replication.md)
+cover full source verification and new fits. The [reader audit](annotation/replication/) and
+[user study](user_study/) distinguish public aggregate checks from analyses requiring restricted data.
+
 ## Requirements
 
 Python 3.12 or later. The pinned versions were tested with Python 3.14.
@@ -14,6 +18,10 @@ Python 3.12 or later. The pinned versions were tested with Python 3.14.
 ```
 pip install -r requirements.txt
 python scripts/score_replication.py           # scores the 269 targets from the supplied CSVs
+python scripts/verify_replication_integrity.py
+python scripts/analyze_user_study.py          # Tables F.1 and F.2
+python scripts/simulate_measured_users.py     # Table 17
+python -m unittest discover -s tests -v
 ```
 
 The replication script prints the results without downloading datasets or training models.
@@ -186,6 +194,16 @@ Intervals use 10,000 paired resamples of source families with rankings fixed. Th
 In a separate user study, 11 participants identified the intended task in 44% of 264 answers.
 The study measured responses to questions. The participants did not run either policy.
 Individual survey responses and reader submissions are excluded.
+
+The [measured-user simulation](results/user_study/measured_user_simulation.csv) uses the three
+[observed rates](user_study/aggregate_response_rates.csv) on the 56 development targets with six
+questions per condition. With gradient boosting the expected costly counts are 8.0 without questions,
+10.1 with confidence and 7.3 with expected regret. With AutoGluon they are 13.0, 13.1 and 11.5.
+The [questionnaire](user_study/questionnaire.pdf) is a blank research copy of Form B.
+
+## Citation
+
+Use [CITATION.cff](CITATION.cff) for the software and benchmark. Cite the original datasets separately.
 
 ## License
 

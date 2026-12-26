@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this version of the code and benchmark when using the materials."
+title: "Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification"
+type: software
+version: "1.0.0"
+date-released: 2026-12-26
+authors:
+  - given-names: "Habib Mohammed"
+    family-names: "Sunny"
+  - given-names: "Md Abdullah"
+    family-names: "Al Kafi"
+  - given-names: "Tanvirul"
+    family-names: "Hoque"
+  - given-names: "Md. Borhan Uddin"
+    family-names: "Himel"
+repository-code: "https://github.com/habibsunny204/Task-inference"
+license: MIT
+keywords:
+  - automated machine learning
+  - tabular data
+  - task inference
+  - selective prediction
+  - human-in-the-loop
+  - reproducibility

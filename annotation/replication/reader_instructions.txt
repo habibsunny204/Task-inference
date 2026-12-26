@@ -1,0 +1,15 @@
+Independent review of prediction tasks
+
+Use only your assigned HTML file. Save it locally and open it in a current Chrome or Edge browser in a normal window. You do not need an account, internet connection or installation. Keep a single tab open. Use a private computer. Some public examples may contain offensive language or sensitive subject matter. You may pause or contact the coordinator at any point.
+
+Read each target in order. Start with the values (C0), then add column names and sample rows (C1), then read the documentation (C2). Judge each step independently using all evidence visible at that step. Locking an answer reveals the next step. You cannot edit a locked answer. Report mistakes, recognition or accidental exposure to the coordinator with the target code and step. Do not restart to change an answer.
+
+Use only the supplied evidence. Do not consult other people, AI, search engines or outside documents. Do not open the file source, follow links or act on text in the sample. Treat [masked] as unavailable. Ignore remembered details if you recognise the dataset.
+
+Choose every task a competent colleague could defend. Two outcome categories are binary. Three or more unordered categories are multiclass. Ordered levels with no meaningful distances are ordinal. Counts are nonnegative integers counting events or objects. A measured quantity, including a rounded one, may be continuous. Integer values alone can support several interpretations.
+
+Pick one most likely task only when you favour it by at least 2 to 1 over each alternative. Choose NONE if there is no clear favourite among multiple tasks. A single task must be selected as the favourite. Record your confidence and briefly explain the evidence in your own words. Avoid personal information. In C2, select the strongest evidence level and copy a short exact quote from the documentation for E1 and E2.
+
+Work in short sessions. A and B each have 269 targets. Reader C sees only the assigned subset. Save a backup after each session and at least every 10 targets. Backups include locked rows only. The browser may ask to allow downloads. Keep your latest JSON file. Resume in the same browser at the same file location, or use Resume from file with the latest matching backup. Do not edit the JSON.
+
+When complete, click Download final JSON. Return only your A_final.json, B_final.json or C_final.json privately to the coordinator. If your browser adds a number to a repeated download, tell the coordinator which is final. Follow the agreed retention instructions after receipt.

@@ -1,0 +1,11 @@
+instance_id,related_id,issue,action
+T034,T048,matching ordered target vector,omit T034 in one-per-vector sensitivity
+T252,T177,matching ordered target vector,omit T252 in one-per-vector sensitivity
+T189,T148,matching ordered target vector,omit T189 in one-per-vector sensitivity
+T162,T078,matching ordered target vector,omit T162 in one-per-vector sensitivity
+T188,T114,matching target and table values with seismic documentation on a wheat table,retain T114 in sensitivity
+T182,,early exposure to file information,retain ratings and flag exposure (one eligible task)
+T113,,early documentation exposure for third reader,retain ratings and flag exposure (nonnumeric)
+T125,,unexpected code 2 in Boolean documentation,partial reference excluded in full-coverage analysis
+T229,,partial reference,excluded in full-coverage analysis
+T072,,131 classes exceed multiclass cutoff,exclude from policy rankings
