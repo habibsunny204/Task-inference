@@ -49,11 +49,18 @@ SYSTEMS = ["autogluon", "sklearn", "heuristic_set", "heuristic_names",
 
 
 def check_frozen():
-    for line in (BENCH / "reference_labels.sha256").read_text(encoding="utf-8").split("\n"):
-        if line.strip():
-            digest, name = line.split()
-            if hashlib.sha256((BENCH / name).read_bytes()).hexdigest() != digest:
-                raise SystemExit(f"{name} changed since it was frozen")
+    for manifest, names in (
+        (BENCH / "reference_labels.sha256", {"reference_labels.csv", "reference_instances.csv"}),
+        (SYS / "rules" / "predictions.sha256", {"predictions.csv"}),
+    ):
+        entries = [line.split() for line in manifest.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if (len(entries) != len(names) or any(len(row) != 2 for row in entries)
+                or {row[1] for row in entries} != names):
+            raise SystemExit(f"Incomplete or invalid checksum manifest: {manifest}")
+        for digest, name in entries:
+            path = manifest.parent / name
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise SystemExit(f"{path} changed since it was frozen or is missing")
 
 
 def load_predictions():

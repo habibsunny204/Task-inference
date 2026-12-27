@@ -29,7 +29,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 ADJ = ROOT / "annotation" / "adjudication"
 BENCH = ROOT / "benchmark"
-PACKETS = ROOT / "annotation" / "packets"
 LABELS = {"BINARY", "MULTICLASS", "ORDINAL", "COUNT_REGRESSION", "CONTINUOUS_REGRESSION"}
 LEVELS = {"E1", "E2", "E3", "E4", "E5"}
 CONDITIONS = ("C0", "C1", "C2")
@@ -65,10 +64,13 @@ def load():
 
 def check(df):
     errors, warnings = [], []
-    expected = {(p.stem, c) for c in CONDITIONS for p in (PACKETS / c).glob("I*.md")}
+    ids = pd.read_csv(BENCH / "annotation_key.csv").instance_id
+    expected = {(iid, c) for iid in ids for c in CONDITIONS}
     got = list(zip(df.instance_id, df.condition))
     if missing := sorted(expected - set(got)):
         errors.append(f"missing rows: {', '.join(f'{i}/{c}' for i, c in missing)}")
+    if extra := sorted(set(got) - expected):
+        errors.append(f"unexpected rows: {', '.join(f'{i}/{c}' for i, c in extra)}")
     if dup := sorted({k for k in got if got.count(k) > 1}):
         errors.append(f"duplicate rows: {', '.join(f'{i}/{c}' for i, c in dup)}")
     for r in df.itertuples():
@@ -142,11 +144,11 @@ def main():
     inst, nesting = per_instance(df)
     warnings += [f"not nested {x}" for x in nesting]
 
-    labels.to_csv(BENCH / "reference_labels.csv", index=False)
-    inst.to_csv(BENCH / "reference_instances.csv", index=False)
+    labels.to_csv(BENCH / "reference_labels.csv", index=False, lineterminator="\n")
+    inst.to_csv(BENCH / "reference_instances.csv", index=False, lineterminator="\n")
     digest = [f"{hashlib.sha256((BENCH / f).read_bytes()).hexdigest()}  {f}"
               for f in ("reference_labels.csv", "reference_instances.csv")]
-    (BENCH / "reference_labels.sha256").write_text("\n".join(digest) + "\n", encoding="utf-8")
+    (BENCH / "reference_labels.sha256").write_text("\n".join(digest) + "\n", encoding="utf-8", newline="\n")
 
     c2 = labels[labels.condition == "C2"]
     tab = lambda s: " | ".join(f"{k} {v}" for k, v in s.value_counts().items())  # noqa: E731

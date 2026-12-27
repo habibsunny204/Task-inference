@@ -126,9 +126,9 @@ def main():
                              "baseline": name, "plausible_task_set": "|".join(sorted(s)),
                              "most_likely_task": ml, "raw_output": raw})
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "predictions.csv", index=False)
+    df.to_csv(OUT / "predictions.csv", index=False, lineterminator="\n")
     h = hashlib.sha256((OUT / "predictions.csv").read_bytes()).hexdigest()
-    (OUT / "predictions.sha256").write_text(h + "  predictions.csv\n", encoding="utf-8")
+    (OUT / "predictions.sha256").write_text(h + "  predictions.csv\n", encoding="utf-8", newline="\n")
     print(df.groupby(["group", "baseline", "condition"]).size().unstack().to_string())
     print("sha256", h)
 

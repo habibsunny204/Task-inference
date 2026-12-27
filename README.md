@@ -1,6 +1,6 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-[![Zenodo DOI for v1.0.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25698088.svg)](https://doi.org/10.5281/zenodo.25698088)
+[![Zenodo project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25684929.svg)](https://doi.org/10.5281/zenodo.25684929)
 
 Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
 multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
@@ -27,13 +27,8 @@ python scripts/simulate_measured_users.py     # Table 17
 python -m unittest discover -s tests -v
 ```
 
-The replication script prints the results without downloading datasets or training models.
-To rebuild the development benchmark packets, also run
-
-```
-python scripts/fetch_tocuco.py                # downloads the 20 TOC-UCO tables and checks them
-python scripts/build_annotation_packets.py    # rebuilds annotation/packets/
-```
+These checks run offline after installation. To reproduce the development benchmark from the
+original annotations, follow [Evaluation](#evaluation) in order.
 
 ## Benchmark
 
@@ -75,9 +70,14 @@ controlled transformations.
 
 ## Evaluation
 
-Run these commands from the repository root to reproduce the development benchmark and the external check.
+Run these commands from the repository root in order. The first two steps are required on a fresh
+checkout or source ZIP. They fetch the original tables and rebuild the packets used to check evidence
+quotes. Compilation stops before writing any results if a packet is missing or empty.
+On Windows, set `$env:PYTHONIOENCODING = "utf-8"` in PowerShell first.
 
-```
+```sh
+python scripts/fetch_tocuco.py                       # verify all 20 TOC-UCO development tables
+python scripts/build_annotation_packets.py           # 56 targets × 3 conditions
 python scripts/compile_annotations.py annotation/annotator_1
 python scripts/compile_annotations.py annotation/annotator_2
 python scripts/annotation_agreement.py annotation/annotator_1 annotation/annotator_2
@@ -94,12 +94,31 @@ python scripts/score_mltaskbench.py                  # external check on MLTaskB
 python manuscript/make_tables.py                     # development tables and figure data
 ```
 
-The outputs match the files in `results/`. A few probabilities can differ in the last digit (about 1e-16), because the
-order of a sum varies between runs. On Windows consoles, set `PYTHONIOENCODING=utf-8` first.
+Each annotator should have 168 valid rows. At C2, the 56 paired targets give 0.804 agreement and
+Cohen’s κ of 0.754 for the most likely task. The outputs match the files in `results/`.
+A few probabilities can differ in the last digit (about 1e-16) because the order of a sum varies between runs.
 TIA-v2, the nested decision fits, the proxy refit, the robustness run, the new fold seeds, the MLTaskBench check,
 `sensitivity_analyses.py`, `review_analyses.py`, `seed_replication.py` and `score_mltaskbench.py` are post hoc, as labelled in
 the paper. `pilot` in file names, column values and code is the internal name of the
 56-target benchmark.
+
+### File verification
+
+To score the supplied files directly, run `python scripts/score_reference.py` before rebuilding anything.
+It checks the SHA-256 digests of both reference CSVs and the rule predictions. Git and the two generators
+use LF line endings for these files on all platforms. The offline tests also rebuild the reference in a
+temporary directory and compare it byte for byte with the release.
+
+The [official TOC-UCO ZIP](https://www.uco.es/grupos/ayrna/datasets/TOC-UCO.zip) checked on 28 December 2026
+matches all 46 recorded data tables, including all 20 development tables. Upstream renamed
+`dr10_realState.csv` to `dr10_realEstate.csv` without changing its bytes. The downloader verifies the
+original digest and installs the table under the original name used by the training pool.
+
+The other three files, `metadata.csv`, `train_masks.json` and `train_masks.pkl`, have changed.
+The [original manifest](data/tocuco_sha256.csv) remains unchanged. The [downloader](scripts/fetch_tocuco.py)
+reports the three known replacements separately and accepts only their recorded or explicitly listed new
+digests. Missing files and unknown checksums fail verification. Run `python scripts/fetch_tocuco.py --check`
+to check an extracted copy offline. Add `--strict` to require all 49 original checksums.
 
 ## Results
 
@@ -215,6 +234,10 @@ all participants saw them. The [study notes](user_study/README.md) explain how f
 
 ## Citation
 
+Version 1.0.3 fixes checksum verification across platforms, accounts for changes in the TOC-UCO download
+and checks for missing annotation packets. The data, predictions and results are unchanged from
+[v1.0.2](https://doi.org/10.5281/zenodo.25698088).
+
 Version 1.0.2 clarifies the [questionnaire and study design](user_study/README.md). All participants
 answered the same 24 questions in a fixed order. The questions, data, analyses and results are unchanged
 from [v1.0.1](https://doi.org/10.5281/zenodo.25687072), which introduced the post-hoc probability ranking
@@ -222,10 +245,9 @@ for Tables 15 and 16.
 
 Sunny, H. M., Al Kafi, M. A., Hoque, T., & Himel, M. B. U. (2026).
 *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(Version 1.0.2) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25698088](https://doi.org/10.5281/zenodo.25698088)
+(Version 1.0.3) [Computer software]. [GitHub](https://github.com/habibsunny204/Task-inference/tree/v1.0.3)
 
 [CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
-The [v1.0.2 tag](https://github.com/habibsunny204/Task-inference/tree/v1.0.2) matches the archived source.
 The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all archived versions.
 The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25684930) identifies the original archive.
 Cite the original datasets separately.

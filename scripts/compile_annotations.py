@@ -6,6 +6,8 @@ Writes into <annotator_dir>:
   derived.csv                one row per instance: set sizes per condition + the protocol's ambiguity type
   validation_report.md       schema violations, missing rows, non-verbatim quotes
 
+    python scripts/fetch_tocuco.py
+    python scripts/build_annotation_packets.py
     python scripts/compile_annotations.py annotation/annotator_1
 """
 import re
@@ -16,6 +18,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKETS = ROOT / "annotation" / "packets"
+KEY = ROOT / "benchmark" / "annotation_key.csv"
 LABELS = {"BINARY", "MULTICLASS", "ORDINAL", "COUNT_REGRESSION", "CONTINUOUS_REGRESSION"}
 LEVELS = {"E1", "E2", "E3", "E5"}
 CONDITIONS = ("C0", "C1", "C2")
@@ -75,12 +78,30 @@ def validate(rec):
     return errs
 
 
+def require_packets():
+    """Use the benchmark key, so a missing directory cannot shrink the expected grid."""
+    ids = pd.read_csv(KEY).instance_id
+    if ids.empty or ids.isna().any() or not ids.is_unique:
+        raise SystemExit(f"Invalid instance IDs in {KEY}")
+    expected = {(iid, c) for iid in ids for c in CONDITIONS}
+    missing = []
+    for iid, c in sorted(expected):
+        packet = PACKETS / c / f"{iid}.md"
+        if not packet.is_file() or not packet.stat().st_size:
+            missing.append(f"{c}/{iid}.md")
+    if missing:
+        raise SystemExit(f"Missing or empty annotation packets ({len(missing)}/{len(expected)}), "
+                         f"including {missing[0]}. Run python scripts/fetch_tocuco.py "
+                         "then python scripts/build_annotation_packets.py before compiling annotations.")
+    return expected
+
+
 def quote_is_verbatim(rec):
     q = rec.get("evidence_quote")
     if not q or rec["condition"] != "C2":
         return None
     packet = PACKETS / "C2" / f"{rec['instance_id']}.md"
-    return packet.exists() and norm(q) in norm(packet.read_text(encoding="utf-8"))
+    return norm(q) in norm(packet.read_text(encoding="utf-8"))
 
 
 def ambiguity(sizes):
@@ -93,8 +114,8 @@ def ambiguity(sizes):
 
 def main(adir):
     adir = Path(adir).resolve()
+    expected = require_packets()
     recs = load(adir)
-    expected = {(p.stem, c) for c in CONDITIONS for p in (PACKETS / c).glob("I*.md")}
     rows, problems = [], []
     for r in recs:
         errs = validate(r)

@@ -49,7 +49,7 @@ def main(dir_a, dir_b):
     out = ROOT / "annotation" / "agreement"
     out.mkdir(parents=True, exist_ok=True)
     name = f"{dir_a.name}_vs_{dir_b.name}"
-    res.to_csv(out / f"{name}.csv", index=False)
+    res.to_csv(out / f"{name}.csv", index=False, lineterminator="\n")
     m.to_csv(out / f"{name}_pairs.csv", index=False)
     lines = [f"# Agreement: {dir_a.name} vs {dir_b.name}", "",
              f"Excluded instances (annotation/EXCLUSIONS.csv): {', '.join(sorted(excluded)) or 'none'}.", "",

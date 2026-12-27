@@ -163,7 +163,7 @@ def main():
         key.append({"instance_id": iid, "candidate_id": row.candidate_id, "dataset_name": row.dataset_name,
                     "target_column": target, "pilot_group": row.pilot_group, "origin": row.origin,
                     "has_documentation": bool(doc)})
-    pd.DataFrame(key).sort_values("instance_id").to_csv(KEY, index=False)
+    pd.DataFrame(key).sort_values("instance_id").to_csv(KEY, index=False, lineterminator="\n")
     print(f"wrote {len(key)} instances x 3 conditions to {OUT}; key -> {KEY}")
 
 
