@@ -43,7 +43,7 @@ def render():
 \setlength\parindent{0pt}
 \setlength\parskip{5pt}
 \pagestyle{empty}
-\newcommand{\head}[1]{\textcolor{teal}{\bfseries\small TASK INFERENCE\hfill FORM B\quad / \quad\thepage}\par
+\newcommand{\head}[1]{\textcolor{teal}{\bfseries\small TASK INFERENCE\hfill QUESTIONNAIRE\quad / \quad\thepage}\par
 {\LARGE\bfseries #1}\par\textcolor{teal}{\hrule height 1pt}\vspace{5pt}}
 \newcommand{\sectiontitle}[1]{\par\medskip\textcolor{teal}{\large\bfseries #1}\par}
 \begin{document}

@@ -210,7 +210,8 @@ The [measured-user simulation](results/user_study/measured_user_simulation.csv) 
 [observed rates](user_study/aggregate_response_rates.csv) on the 56 development targets with six
 questions per condition. With gradient boosting the expected costly counts are 8.0 without questions,
 10.1 with confidence and 7.3 with expected regret. With AutoGluon they are 13.0, 13.1 and 11.5.
-The [questionnaire](user_study/questionnaire.pdf) is a blank research copy of Form B.
+The [blank questionnaire](user_study/questionnaire.pdf) presents the 24 scored questions in the order
+all participants saw them. The [study notes](user_study/README.md) explain how framing was assigned.
 
 ## Citation
 

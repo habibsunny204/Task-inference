@@ -1,4 +1,4 @@
-"""Table 17. Closed-form expectations from the three aggregate Form B success rates."""
+"""Table 17. Closed-form expectations from observed accuracy for each ambiguity type."""
 import argparse
 from pathlib import Path
 

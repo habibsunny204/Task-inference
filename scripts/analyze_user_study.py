@@ -1,4 +1,4 @@
-"""Check public Tables F.1/F.2, or regenerate aggregates from restricted Form B choices."""
+"""Check public Tables F.1/F.2, or regenerate aggregates from restricted questionnaire responses."""
 import argparse
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ GROUPS = {"ambiguity_type": ["EPISTEMIC", "REPRESENTATIONAL", "NONE"],
 def cards():
     items = pd.read_csv(STUDY / "scenario_cards.csv").set_index("question_id")
     require(len(items) == items.index.nunique() == 24 and items.page.tolist() == list(range(1, 25)),
-            "Form B must contain exactly 24 ordered cards")
+            "The questionnaire must contain exactly 24 ordered cards")
     return items
 
 
