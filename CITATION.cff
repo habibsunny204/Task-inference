@@ -3,6 +3,7 @@ message: "Please cite this version of the code and benchmark when using the mate
 title: "Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification"
 type: software
 version: "1.0.1"
+doi: "10.5281/zenodo.25687072"
 url: "https://github.com/habibsunny204/Task-inference/tree/v1.0.1"
 date-released: 2026-12-27
 authors:

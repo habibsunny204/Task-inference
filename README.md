@@ -1,6 +1,6 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-[![Zenodo project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25684929.svg)](https://doi.org/10.5281/zenodo.25684929)
+[![Zenodo DOI for v1.0.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25687072.svg)](https://doi.org/10.5281/zenodo.25687072)
 
 Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
 multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
@@ -214,15 +214,16 @@ The [questionnaire](user_study/questionnaire.pdf) is a blank research copy of Fo
 
 ## Citation
 
-For the probability ranking in Tables 15 and 16, cite [v1.0.1](https://github.com/habibsunny204/Task-inference/tree/v1.0.1).
+For the probability ranking in Tables 15 and 16, cite [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25687072).
 It adds the post-hoc scorer and aggregate comparison to the inputs released in
 [v1.0.0](https://github.com/habibsunny204/Task-inference/releases/tag/v1.0.0). The underlying fits and predictions are unchanged.
 
 Sunny, H. M., Al Kafi, M. A., Hoque, T., & Himel, M. B. U. (2026).
 *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(Version 1.0.1) [Computer software]. [GitHub](https://github.com/habibsunny204/Task-inference/tree/v1.0.1)
+(Version 1.0.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25687072](https://doi.org/10.5281/zenodo.25687072)
 
 [CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
+The [v1.0.1 tag](https://github.com/habibsunny204/Task-inference/tree/v1.0.1) matches the archived source.
 The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all archived versions.
 The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25684930) identifies the original archive.
 Cite the original datasets separately.
