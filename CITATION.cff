@@ -3,6 +3,7 @@ message: "Please cite this version of the code and benchmark when using the mate
 title: "Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25684930"
 date-released: 2026-12-26
 authors:
   - given-names: "Habib Mohammed"
