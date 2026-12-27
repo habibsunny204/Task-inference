@@ -1,6 +1,6 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-[![DOI for v1.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25684930.svg)](https://doi.org/10.5281/zenodo.25684930)
+[![Zenodo project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25684929.svg)](https://doi.org/10.5281/zenodo.25684929)
 
 Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
 multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
@@ -20,6 +20,7 @@ Python 3.12 or later. The pinned versions were tested with Python 3.14.
 ```
 pip install -r requirements.txt
 python scripts/score_replication.py           # scores the 269 targets from the supplied CSVs
+python scripts/score_threshold.py             # post-hoc probability ranking in Tables 15 and 16
 python scripts/verify_replication_integrity.py
 python scripts/analyze_user_study.py          # Tables F.1 and F.2
 python scripts/simulate_measured_users.py     # Table 17
@@ -155,6 +156,8 @@ audit received fresh ratings and count once. The selected cases limit generalisa
 | [predictions.csv](results/systems/replication/predictions.csv) | TIA-v1, TIA-v2 and AutoGluon rule choices, with the five TIA-v2 probabilities |
 | [runs.csv](results/downstream/replication/runs.csv) | fold metrics for gradient boosting and AutoGluon, including failed attempts |
 | [score_replication.py](scripts/score_replication.py) | agreement, ambiguity, paired accuracy tests, clarification policies and sensitivity checks |
+| [score_threshold.py](scripts/score_threshold.py) | compares confidence, expected regret and the estimated probability of a costly choice |
+| [threshold.csv](results/downstream/replication/threshold.csv) | counts by condition, question overlap and paired intervals for Tables 15 and 16 |
 
 `instance_id` links the target-level files. For group P, `source_id` links to the
 [MLTaskBench target list](data/external/mltaskbench/targets.csv). For H1–H3, `did` is the OpenML dataset ID.
@@ -179,14 +182,20 @@ no evidence of an accuracy difference between TIA-v2 and the AutoGluon rule.
 
 Each policy asks about 10% of the targets per condition, rounded to the nearest integer with ties up.
 Counts sum over C0–C2. A costly choice has relative regret above 0.10. Each answer is assumed to resolve the choice.
-TIA-v2 supplies confidence. Gradient boosting on folds 0–2 supplies the loss estimates for expected regret.
-Folds 3 and 4 measure downstream loss. The script uses the loss definitions in [policy_regret.py](scripts/policy_regret.py).
+TIA-v2 supplies task probabilities. Gradient boosting on folds 0–2 supplies the [regret estimates](scripts/policy_regret.py).
+Folds 3 and 4 measure downstream loss. The post-hoc probability ranking sums the probabilities of tasks for
+which the selected action has estimated relative regret above 0.10. For set-valued references, the evaluation
+averages realised regret over evaluable tasks before applying the threshold.
 
-| predictor | targets | questions per condition | never ask | confidence | expected regret | fewer costly choices (95% interval) |
-|---|---:|---:|---:|---:|---:|---:|
-| gradient boosting | 136 | 14 | 58 | 50 | 32 | 18 (6.18 to 31.63) |
-| gradient boosting, matched | 127 | 13 | 58 | 48 | 33 | 15 (3.40 to 27.98) |
-| AutoGluon, matched | 127 | 13 | 58 | 51 | 45 | 6 (−2.35 to 13.89) |
+| predictor | targets | questions per condition | never ask | confidence | expected regret | probability (post hoc) | confidence minus expected regret (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gradient boosting | 136 | 14 | 58 | 50 | 32 | 32 | 18 (6.18 to 31.63) |
+| gradient boosting, matched | 127 | 13 | 58 | 48 | 33 | 34 | 15 (3.40 to 27.98) |
+| AutoGluon, matched | 127 | 13 | 58 | 51 | 45 | 42 | 6 (−2.35 to 13.89) |
+
+On 136 targets the probability and expected-regret rankings shared 34 of 42 questions. Both left 32 costly
+choices. The paired 95% interval for the difference ran from −5.55 to 5.71 choices. The
+[table guide](docs/tables.md#probability-of-a-costly-choice) explains how to regenerate the results.
 
 Of 137 eligible targets, one had no evaluable reference task. Two had partial coverage.
 AutoGluon Tabular 1.6.3 used the medium-quality preset, two CPUs and a 60-second budget per fit.
@@ -194,7 +203,7 @@ The first run recorded 26 failures in 970 attempts. Both matched rows exclude al
 Intervals use 10,000 paired resamples of source families with rankings fixed. The AutoGluon interval includes zero.
 
 In a separate user study, 11 participants identified the intended task in 44% of 264 answers.
-The study measured responses to questions. The participants did not run either policy.
+The study measured responses to questions. Participants did not run the clarification policies.
 Individual survey responses and reader submissions are excluded.
 
 The [measured-user simulation](results/user_study/measured_user_simulation.csv) uses the three
@@ -205,14 +214,17 @@ The [questionnaire](user_study/questionnaire.pdf) is a blank research copy of Fo
 
 ## Citation
 
-For the code and benchmarks used in the paper, cite [release v1.0.0](https://github.com/habibsunny204/Task-inference/releases/tag/v1.0.0).
+For the probability ranking in Tables 15 and 16, cite [v1.0.1](https://github.com/habibsunny204/Task-inference/tree/v1.0.1).
+It adds the post-hoc scorer and aggregate comparison to the inputs released in
+[v1.0.0](https://github.com/habibsunny204/Task-inference/releases/tag/v1.0.0). The underlying fits and predictions are unchanged.
 
 Sunny, H. M., Al Kafi, M. A., Hoque, T., & Himel, M. B. U. (2026).
 *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25684930](https://doi.org/10.5281/zenodo.25684930)
+(Version 1.0.1) [Computer software]. [GitHub](https://github.com/habibsunny204/Task-inference/tree/v1.0.1)
 
 [CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
-The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all versions.
+The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all archived versions.
+The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25684930) identifies the original archive.
 Cite the original datasets separately.
 
 ## License

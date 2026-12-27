@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "Please cite this version of the code and benchmark when using the materials."
 title: "Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification"
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.25684930"
-date-released: 2026-12-26
+version: "1.0.1"
+url: "https://github.com/habibsunny204/Task-inference/tree/v1.0.1"
+date-released: 2026-12-27
 authors:
   - given-names: "Habib Mohammed"
     family-names: "Sunny"

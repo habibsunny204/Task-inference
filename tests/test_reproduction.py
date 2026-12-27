@@ -11,6 +11,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import analyze_user_study as study
 import score_replication as rep
+import score_threshold as threshold
 import simulate_measured_users as sim
 import verify_replication_integrity as integrity
 
@@ -48,6 +49,20 @@ class Paper(unittest.TestCase):
             ("matched/full", "ag"): [125, 13, 58, 51, 44, 7, -2.12, 15.10],
         }.items():
             np.testing.assert_allclose(table.loc[key].round(2), expected)
+
+    def test_threshold_ranking(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = threshold.score()
+        pd.testing.assert_frame_equal(result, pd.read_csv(threshold.OUTPUT), atol=1e-8, rtol=0)
+        full = result[result["sample"] == "scorable"]
+        np.testing.assert_array_equal(full[["p_costly", "shared_er_p"]],
+                                      [[14, 11], [10, 12], [8, 11], [32, 34]])
+        totals = result[result.condition == "Total"]
+        np.testing.assert_array_equal(totals[["never", "confidence", "expected_regret", "p_costly"]],
+                                      [[58, 50, 32, 32], [58, 48, 33, 34], [58, 51, 45, 42]])
+        diff = "p_costly_minus_expected_regret"
+        np.testing.assert_allclose(totals[[diff, diff + "_lo95", diff + "_hi95"]].round(2),
+                                   [[0, -5.55, 5.71], [1, -4.54, 7.64], [-3, -6.86, 0]])
 
     def test_study(self):
         counts = pd.read_csv(study.STUDY / "aggregate_response_rates.csv")

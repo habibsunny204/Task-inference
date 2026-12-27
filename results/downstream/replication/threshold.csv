@@ -1,0 +1,13 @@
+condition,never,confidence,expected_regret,p_costly,shared_er_p,confidence_minus_expected_regret,confidence_minus_expected_regret_lo95,confidence_minus_expected_regret_hi95,confidence_minus_p_costly,confidence_minus_p_costly_lo95,confidence_minus_p_costly_hi95,p_costly_minus_expected_regret,p_costly_minus_expected_regret_lo95,p_costly_minus_expected_regret_hi95,sample,engine,targets,questions_per_condition
+C0,21,19,14,14,11,,,,,,,,,,scorable,hgb,136,14
+C1,18,15,9,10,12,,,,,,,,,,scorable,hgb,136,14
+C2,19,16,9,8,11,,,,,,,,,,scorable,hgb,136,14
+Total,58,50,32,32,34,18.00000000,6.18181818,31.62858861,18.00000000,6.74380165,30.62251656,0.00000000,-5.55102041,5.71428571,scorable,hgb,136,14
+C0,21,19,15,15,11,,,,,,,,,,matched,hgb,127,13
+C1,18,14,9,11,11,,,,,,,,,,matched,hgb,127,13
+C2,19,15,9,8,10,,,,,,,,,,matched,hgb,127,13
+Total,58,48,33,34,32,15.00000000,3.40178571,27.98305085,14.00000000,3.37168142,25.19841270,1.00000000,-4.53571429,7.63971513,matched,hgb,127,13
+C0,21,19,16,16,11,,,,,,,,,,matched,ag,127,13
+C1,18,15,13,12,11,,,,,,,,,,matched,ag,127,13
+C2,19,17,16,14,10,,,,,,,,,,matched,ag,127,13
+Total,58,51,45,42,32,6.00000000,-2.35185185,13.89062500,9.00000000,0.00000000,17.09658688,-3.00000000,-6.86486486,0.00000000,matched,ag,127,13
