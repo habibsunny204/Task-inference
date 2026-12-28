@@ -1,3 +1,4 @@
 # Keep frozen CSV bytes identical in checkouts and source archives on every OS.
 *.csv text eol=lf
 *.sha256 text eol=lf
+benchmark/group_c/packets/**/*.md text eol=lf

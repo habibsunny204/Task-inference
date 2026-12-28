@@ -1,6 +1,7 @@
 """Offline checks for a fresh source archive, without downloading TOC-UCO."""
 import contextlib
 import io
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -12,9 +13,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build_reference
+import build_annotation_packets as packets
 import compile_annotations as annotations
 import fetch_tocuco as toc
+import score_preliminary
 import score_reference as scorer
+import verify_prompts
 
 
 class Development(unittest.TestCase):
@@ -29,6 +33,31 @@ class Development(unittest.TestCase):
         for path in (scorer.BENCH / "reference_labels.csv", scorer.BENCH / "reference_instances.csv",
                      scorer.SYS / "rules/predictions.csv"):
             self.assertNotIn(b"\r", path.read_bytes())
+
+    def test_preliminary_rmse(self):
+        n, counts, means = score_preliminary.score()
+        self.assertEqual((n, counts), (59, {"autogluon": 11, "sklearn": 24}))
+        self.assertEqual(len(means), 11)
+        change = means.reset_index().set_index("candidate_id").increase_pct
+        self.assertEqual((round(change.min(), 2), round(change.max(), 2)), (9.16, 44.07))
+        self.assertEqual(round(change["openml_44993"], 2), 32.21)
+        self.assertEqual(round(change["openml_45012"], 2), 41.26)
+
+    def test_rebuilt_prompt_bytes(self):
+        # One bundled OpenML table exercises both sample rows and documentation offline.
+        row = pd.read_csv(packets.ROOT / "benchmark/pilot_shortlist.csv").set_index(
+            "candidate_id", drop=False).loc["openml_29"]
+        df, title, doc = packets.load(row)
+        packets.write_packets(self.tmp, "I005", df, row.target_column, title, doc)
+        for c in ("C0", "C1", "C2"):
+            path = self.tmp / c / "I005.md"
+            self.assertNotIn(b"\r", path.read_bytes())
+            for lib, folder in verify_prompts.BUNDLES:
+                base = Path(lib.__file__).parent
+                digest = verify_prompts.prompt_hash(lib, base, path, c)
+                for model in lib.load_bundle(base)[0]["models"]:
+                    raw = packets.ROOT / "results/systems" / folder / lib.model_slug(model) / c / "I005.json"
+                    self.assertEqual(digest, json.loads(raw.read_bytes())["prompt_sha256"])
 
     def test_rebuild_reference(self):
         shutil.copyfile(scorer.BENCH / "annotation_key.csv", self.tmp / "annotation_key.csv")

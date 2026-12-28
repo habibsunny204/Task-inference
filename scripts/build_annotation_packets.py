@@ -67,7 +67,7 @@ def load(row):
         df = pd.read_parquet(d / "data.parquet")
         desc = (d / "description.txt").read_text(encoding="utf-8") if (d / "description.txt").exists() else ""
         # Plain-CSV view of the whole table: annotators see values as a raw file shows them.
-        df = pd.read_csv(io.StringIO(df.to_csv(index=False)))
+        df = pd.read_csv(io.StringIO(df.to_csv(index=False, lineterminator="\n")))
         return df, row.dataset_name, desc.strip() or None
     df = pd.read_csv(ROOT / row.local_file.replace("\\", "/"))
     name = row.dataset_name
@@ -122,7 +122,9 @@ def c1_block(df, target):
     more = f" … and {len(feats) - len(shown)} more" if len(feats) > len(shown) else ""
     cols = [target] + feats[: MAX_TABLE_COLS - 1]
     rows = df[cols].sample(min(N_TABLE_ROWS, len(df)), random_state=1)
-    table = rows.to_csv(index=False).strip()
+    # The archived prompts have one blank line between sample CSV records.
+    # Preserve that spacing explicitly, independent of OS newline translation.
+    table = rows.to_csv(index=False, lineterminator="\n\n").strip()
     return "\n".join([
         f"- target column name: `{target}`",
         f"- number of feature columns: {len(feats)}",
@@ -138,28 +140,31 @@ def c2_block(title, doc):
                       doc if doc else "_No documentation is available for this dataset._"])
 
 
+def write_packets(out, iid, df, target, title, doc):
+    """Write the same UTF-8, LF-delimited packet format for development and Group C."""
+    headings = {"C0": "values only", "C1": "values + table", "C2": "values + table + documentation"}
+    sections = [("Target values", c0_block(df[target])), ("Table", c1_block(df, target)),
+                ("Dataset documentation", c2_block(title, doc))]
+    for n, (condition, heading) in enumerate(headings.items(), start=1):
+        text = [f"# Instance {iid} — condition {condition} ({heading})", ""]
+        for name, body in sections[:n]:
+            text += [f"## {name}", "", body, ""]
+        path = out / condition / f"{iid}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(text), encoding="utf-8", newline="\n")
+
+
 def main():
     pilot = pd.read_csv(ROOT / "benchmark" / "pilot_shortlist.csv")
     order = list(range(len(pilot)))
     random.Random(SEED).shuffle(order)
     iids = {pilot.candidate_id[i]: f"I{k + 1:03d}" for k, i in enumerate(order)}
-    for c in ("C0", "C1", "C2"):
-        (OUT / c).mkdir(parents=True, exist_ok=True)
     key = []
     for row in pilot.itertuples():
         iid = iids[row.candidate_id]
         df, title, doc = load(row)
         target = row.target_column
-        y = df[target]
-        head = {"C0": "values only", "C1": "values + table", "C2": "values + table + documentation"}
-        blocks = {"C0": [("Target values", c0_block(y))]}
-        blocks["C1"] = blocks["C0"] + [("Table", c1_block(df, target))]
-        blocks["C2"] = blocks["C1"] + [("Dataset documentation", c2_block(title, doc))]
-        for c, parts in blocks.items():
-            text = [f"# Instance {iid} — condition {c} ({head[c]})", ""]
-            for h, body in parts:
-                text += [f"## {h}", "", body, ""]
-            (OUT / c / f"{iid}.md").write_text("\n".join(text), encoding="utf-8")
+        write_packets(OUT, iid, df, target, title, doc)
         key.append({"instance_id": iid, "candidate_id": row.candidate_id, "dataset_name": row.dataset_name,
                     "target_column": target, "pilot_group": row.pilot_group, "origin": row.origin,
                     "has_documentation": bool(doc)})

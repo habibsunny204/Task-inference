@@ -88,35 +88,28 @@ def main():
         cid = key.index[key.instance_id == inst.instance_id][0]
         if cid in wanted:
             bases[cid] = inst
-    for sub in ("data", "docs", "packets/C0", "packets/C1", "packets/C2"):
+    for sub in ("data", "docs"):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
     rows = []
     for n, (cid, kind, params, exp_set, exp_ml, why) in enumerate(SPECS, start=1):
         gid = f"G{n:03d}"
         base = bases[cid]
         df, target = transform(base.df, base.target, kind, params)
-        df.to_csv(OUT / "data" / f"{gid}.csv", index=False)
+        df.to_csv(OUT / "data" / f"{gid}.csv", index=False, lineterminator="\n")
         doc = base.doc or ""
         if kind in NOTES:
             doc = (doc + "\n\n" if doc else "") + NOTES[kind].format(**params)
-        (OUT / "docs" / f"{gid}.md").write_text(doc, encoding="utf-8")
-        y = pd.read_csv(OUT / "data" / f"{gid}.csv")[target]
-        blocks = {"C0": [("Target values", bap.c0_block(y))]}
-        blocks["C1"] = blocks["C0"] + [("Table", bap.c1_block(pd.read_csv(OUT / "data" / f"{gid}.csv"), target))]
-        blocks["C2"] = blocks["C1"] + [("Dataset documentation", bap.c2_block(base.title, doc or None))]
-        head = {"C0": "values only", "C1": "values + table", "C2": "values + table + documentation"}
-        for c, parts in blocks.items():
-            text = [f"# Instance {gid} — condition {c} ({head[c]})", ""]
-            for h, body in parts:
-                text += [f"## {h}", "", body, ""]
-            (OUT / "packets" / c / f"{gid}.md").write_text("\n".join(text), encoding="utf-8")
+        (OUT / "docs" / f"{gid}.md").write_text(doc, encoding="utf-8", newline="\n")
+        table = pd.read_csv(OUT / "data" / f"{gid}.csv")
+        y = table[target]
+        bap.write_packets(OUT / "packets", gid, table, target, base.title, doc or None)
         rows.append({"instance_id": gid, "base_candidate_id": cid, "base_instance_id": base.instance_id,
                      "transformation_type": kind, "parameters": str(params), "random_seed": 0,
                      "expected_task_set": "|".join(sorted(exp_set)), "expected_most_likely": exp_ml,
                      "rationale": why, "expected_basis": "adjudicated base C2 reference + transformation (confirmed 2026-10-05)",
                      "title": base.title, "target_column": target, "n_unique_target": int(y.nunique()),
                      "data_file": f"benchmark/group_c/data/{gid}.csv", "doc_file": f"benchmark/group_c/docs/{gid}.md"})
-    pd.DataFrame(rows).to_csv(OUT / "key.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / "key.csv", index=False, lineterminator="\n")
     print(pd.DataFrame(rows)[["instance_id", "title", "transformation_type", "n_unique_target",
                               "expected_task_set"]].to_string(index=False))
 

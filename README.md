@@ -1,6 +1,6 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-[![Zenodo DOI for v1.0.3](https://zenodo.org/badge/DOI/10.5281/zenodo.25699040.svg)](https://doi.org/10.5281/zenodo.25699040)
+[![Zenodo project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25684929.svg)](https://doi.org/10.5281/zenodo.25684929)
 
 Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
 multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
@@ -19,6 +19,7 @@ Python 3.12 or later. The pinned versions were tested with Python 3.14.
 
 ```
 pip install -r requirements.txt
+python scripts/score_preliminary.py           # Introduction, CSV rule counts and five-fold RMSE
 python scripts/score_replication.py           # scores the 269 targets from the supplied CSVs
 python scripts/score_threshold.py             # post-hoc probability ranking in Tables 15 and 16
 python scripts/verify_replication_integrity.py
@@ -39,7 +40,7 @@ names) and C2 (plus documentation).
 |---|---|
 | `benchmark/reference_labels.csv` | adjudicated plausible set and most likely task per target and condition (hash in `reference_labels.sha256`) |
 | `benchmark/reference_instances.csv` | one row per target: source dataset, target column, C2 set |
-| `annotation/packets/` | what the annotators and the LLM baselines saw for each target and condition, rebuilt from the source tables by `scripts/build_annotation_packets.py` (identical to the packets used) |
+| `annotation/packets/` | evidence for each target and condition, rebuilt from the source tables by `scripts/build_annotation_packets.py` and checked against the original LLM prompt hashes |
 | `annotation/annotator_1/`, `annotation/annotator_2/` | the two annotators' independent sheets |
 | `annotation/adjudication/` | every disagreement with its adjudicated decision and reason |
 | `benchmark/group_c/` | 20 transformed targets whose task is known by construction |
@@ -78,6 +79,7 @@ On Windows, set `$env:PYTHONIOENCODING = "utf-8"` in PowerShell first.
 ```sh
 python scripts/fetch_tocuco.py                       # verify all 20 TOC-UCO development tables
 python scripts/build_annotation_packets.py           # 56 targets × 3 conditions
+python scripts/verify_prompts.py                     # compare all 912 initial message hashes
 python scripts/compile_annotations.py annotation/annotator_1
 python scripts/compile_annotations.py annotation/annotator_2
 python scripts/annotation_agreement.py annotation/annotator_1 annotation/annotator_2
@@ -103,6 +105,13 @@ the paper. `pilot` in file names, column values and code is the internal name of
 56-target benchmark.
 
 ### File verification
+
+The original C1 and C2 sample tables have one blank line between CSV records. Both packet builders now
+write this spacing explicitly with LF line endings. The Group C packets are included in the release.
+To regenerate those too, run `python scripts/build_group_c.py` after building the development packets.
+`python scripts/verify_prompts.py` reconstructs the initial system and user messages for all 76 targets
+under three conditions. It compares them with the SHA-256 digests archived by each of the four models.
+This check requires no model weights. It covers the messages before model-specific chat templates and retries.
 
 To score the supplied files directly, run `python scripts/score_reference.py` before rebuilding anything.
 It checks the SHA-256 digests of both reference CSVs and the rule predictions. Git and the two generators
@@ -234,6 +243,12 @@ all participants saw them. The [study notes](user_study/README.md) explain how f
 
 ## Citation
 
+Version 1.0.4 reproduces the original prompt spacing on Windows and Linux and adds the
+[preliminary AutoGluon fold results](results/preliminary/autogluon_rmse.csv). The
+[table guide](docs/tables.md#preliminary-comparison) explains how to verify them.
+The reference labels, model outputs and main results are unchanged from
+[v1.0.3](https://doi.org/10.5281/zenodo.25699040).
+
 Version 1.0.3 fixes checksum verification across platforms, accounts for changes in the TOC-UCO download
 and checks for missing annotation packets. The data, predictions and results are unchanged from
 [v1.0.2](https://doi.org/10.5281/zenodo.25698088).
@@ -245,10 +260,10 @@ for Tables 15 and 16.
 
 Sunny, H. M., Al Kafi, M. A., Hoque, T., & Himel, M. B. U. (2026).
 *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(Version 1.0.3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25699040](https://doi.org/10.5281/zenodo.25699040)
+(Version 1.0.4) [Computer software]. [GitHub](https://github.com/habibsunny204/Task-inference/tree/v1.0.4)
 
 [CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
-The [v1.0.3 tag](https://github.com/habibsunny204/Task-inference/tree/v1.0.3) matches the archived source.
+The [v1.0.3 tag](https://github.com/habibsunny204/Task-inference/tree/v1.0.3) matches the earlier [Zenodo archive](https://doi.org/10.5281/zenodo.25699040).
 The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all archived versions.
 The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25684930) identifies the original archive.
 Cite the original datasets separately.

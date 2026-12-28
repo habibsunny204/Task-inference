@@ -34,6 +34,38 @@ python -m unittest discover -s tests -v
 
 The [development commands](../README.md#evaluation) run before `python manuscript/make_tables.py` for the development tables and Appendix G. See [replication](replication.md) for new training runs, [adjudication](../annotation/replication/) for vote checks and [the study](../user_study/) for the separate simulation. A fixed downstream score cannot quantify how a fresh time-limited fit will vary.
 
+## Preliminary comparison
+
+Run `python scripts/score_preliminary.py` from the repository root. It selects the 59 successfully
+profiled OpenML targets registered solely for supervised regression in the
+[candidate pool](../benchmark/candidate_pool.csv). On the plain CSV view, AutoGluon's rule called
+11 targets multiclass. Scikit-learn's `type_of_target` called 24 multiclass, including those 11.
+
+The [paired RMSE file](../results/preliminary/autogluon_rmse.csv) covers all 11 AutoGluon cases.
+Each row records one held-out fold. The preliminary run used AutoGluon Tabular 1.6.3, the
+`medium_quality` preset, two CPUs, a 90-second budget per fit and five shuffled KFold splits
+with seed 0. We forced regression and multiclass classification on the same splits. We evaluated
+the native predictions on the original numeric scale, using the predicted class label for classification.
+See [make_folds and run_ag](../colab/task_inference_killtest/killtest_lib.py).
+
+For each target, average the five RMSEs for each formulation, then compute
+`100 * (mean_multiclass / mean_regression - 1)`. The increases range from 9.16% to 44.07%.
+For example, the increases were 44.07% for CPU activity, 32.21% for health insurance and 41.26% for FIFA.
+`n_unique_target` counts distinct values in the full table and `n_levels_train` counts them in the training fold.
+The file contains fold metrics from the preliminary run. Its 90-second budget and native predictions
+are separate from the main downstream evaluation. Repeating time-limited training can change the fitted models.
+
+## LLM confidence and prompts
+
+For Section 6.1, [the scorer](../scripts/score_reference.py) normalises the five task probabilities
+for valid responses and uses their maximum as confidence. The integer self-rating is a separate field.
+For Appendix D.7, the [sensitivity analysis](../scripts/sensitivity_analyses.py) counts distinct
+unrounded maxima across the 56 targets. The `n_conf_levels` column of
+[ask_plugin.csv](../results/sensitivity/ask_plugin.csv) gives 5, 7, 9 for Phi-4 and 16, 18, 17 for
+Qwen3-14B in C0, C1, C2 order. Rounding the probabilities or re-reading a printed confidence column
+can merge floating-point values. Ties at the question limit receive equal selection probability.
+See [file verification](../README.md#file-verification) for the prompt checks.
+
 ## Probability of a costly choice
 
 Regenerate the [aggregate comparison](../results/downstream/replication/threshold.csv) from the stored predictions and fold metrics.
