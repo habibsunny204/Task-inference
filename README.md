@@ -1,6 +1,6 @@
 # Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification
 
-[![Zenodo project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25684929.svg)](https://doi.org/10.5281/zenodo.25684929)
+[![Zenodo DOI for v1.0.4](https://zenodo.org/badge/DOI/10.5281/zenodo.25712524.svg)](https://doi.org/10.5281/zenodo.25712524)
 
 Code and benchmarks for the manuscript. Given a tabular target column, TIA infers its predictive task (binary,
 multiclass, ordinal, count or continuous regression), returns the set of defensible tasks and uses expected
@@ -243,32 +243,11 @@ all participants saw them. The [study notes](user_study/README.md) explain how f
 
 ## Citation
 
-Version 1.0.4 reproduces the original prompt spacing on Windows and Linux and adds the
-[preliminary AutoGluon fold results](results/preliminary/autogluon_rmse.csv). The
-[table guide](docs/tables.md#preliminary-comparison) explains how to verify them.
-The reference labels, model outputs and main results are unchanged from
-[v1.0.3](https://doi.org/10.5281/zenodo.25699040).
-
-Version 1.0.3 fixes checksum verification across platforms, accounts for changes in the TOC-UCO download
-and checks for missing annotation packets. The data, predictions and results are unchanged from
-[v1.0.2](https://doi.org/10.5281/zenodo.25698088).
-
-Version 1.0.2 clarifies the [questionnaire and study design](user_study/README.md). All participants
-answered the same 24 questions in a fixed order. The questions, data, analyses and results are unchanged
-from [v1.0.1](https://doi.org/10.5281/zenodo.25687072), which introduced the post-hoc probability ranking
-for Tables 15 and 16.
-
 Sunny, H. M., Al Kafi, M. A., Hoque, T., & Himel, M. B. U. (2026).
 *Ambiguity-aware predictive task inference for tabular AutoML with cost-aware clarification*
-(Version 1.0.4) [Computer software]. [GitHub](https://github.com/habibsunny204/Task-inference/tree/v1.0.4)
-
-[CITATION.cff](CITATION.cff) provides the citation in machine-readable form.
-The [v1.0.3 tag](https://github.com/habibsunny204/Task-inference/tree/v1.0.3) matches the earlier [Zenodo archive](https://doi.org/10.5281/zenodo.25699040).
-The [project DOI](https://doi.org/10.5281/zenodo.25684929) covers all archived versions.
-The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25684930) identifies the original archive.
-Cite the original datasets separately.
+(Version 1.0.4) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25712524](https://doi.org/10.5281/zenodo.25712524).
 
 ## License
 
-MIT (`LICENSE`) for the code, annotations, labels and results. The source datasets keep their original licences.
+MIT (`LICENSE`) for the code, annotations, labels and results. The source datasets keep their original licences. Cite them separately.
 The MLTaskBench metadata in `data/external/mltaskbench/` are CC BY 4.0 (Tsialis et al., [doi:10.5281/zenodo.21649607](https://doi.org/10.5281/zenodo.21649607)).
